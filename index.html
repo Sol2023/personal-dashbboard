@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#111722">
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="logo" aria-hidden="true">F</span><div><div class="eyebrow">PERSONAL OPERATING SYSTEM</div><div class="brand-name" id="greeting">Personal Dashboard</div></div></div>
+      <div class="clock-wrap"><div id="clock" class="clock">--:--</div><div id="clock-date" class="muted date-label">--</div></div>
+      <div class="header-actions"><button id="theme" class="icon-btn" title="切换深浅色" aria-label="切换深浅色">☀</button><button id="fullscreen" class="icon-btn" title="全屏（如支持）" aria-label="全屏">⛶</button></div>
+    </header>
+    <nav class="date-nav" aria-label="选择日期">
+      <button id="prev" class="arrow" aria-label="前一天">‹</button><div id="week" class="week"></div><button id="next" class="arrow" aria-label="后一天">›</button><button id="today" class="today-btn">今天</button>
+    </nav>
+    <div class="layout">
+      <section class="panel agenda" aria-label="日程">
+        <div class="panel-header"><div><div class="eyebrow">DAILY AGENDA</div><h1 id="agenda-title">今日行程</h1></div><div class="agenda-summary"><span id="day-theme" class="day-theme"></span><span id="day-progress-text" class="muted"></span></div></div>
+        <div class="progress-track" aria-label="当天时间进度"><div id="day-progress" class="progress-fill"></div></div>
+        <div id="schedule" class="schedule"></div>
+        <div id="legend" class="legend"></div>
+      </section>
+      <aside class="side">
+        <section class="panel focus" aria-label="当前任务">
+          <div class="eyebrow" id="focus-label">NOW / UP NEXT</div>
+          <div id="focus-content"></div>
+        </section>
+        <section class="panel habits" aria-label="每日习惯">
+          <div class="panel-header compact"><div><div class="eyebrow">DAILY HABITS</div><h2>每日习惯</h2></div><div id="habit-count" class="count"></div></div>
+          <div class="progress-track"><div id="habit-progress" class="progress-fill habits-fill"></div></div>
+          <div id="habits"></div>
+        </section>
+        <section class="panel priorities" aria-label="今日重点">
+          <div class="panel-header compact"><div><div class="eyebrow">TOP PRIORITIES</div><h2>三件重要的事</h2></div><span class="muted tiny">自动保存</span></div>
+          <div id="priorities" class="priority-list"></div>
+        </section>
+        <section class="panel annual" aria-label="年度方向"><div class="eyebrow" id="annual-year">ANNUAL FOCUS</div><h2 id="annual-title"></h2><div class="annual-subtitle" id="annual-subtitle"></div><div id="annual-goals" class="goals"></div></section>
+      </aside>
+    </div>
+    <footer><button id="import-config" class="today-btn">导入个人配置</button><input id="config-file" type="file" accept=".json,application/json" hidden><button id="reset-config" class="today-btn">恢复示例</button><span id="storage-status">数据保存在本机浏览器 · 无需登录</span><span>静态日程模板 · <span id="zone"></span></span></footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="local-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
